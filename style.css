@@ -1,0 +1,290 @@
+:root {
+  color-scheme: light dark;
+  --table: #efe7d6;
+  --folder: #d8bd8a;
+  --sheet: #fffefa;
+  --ink: #241d12;
+  --soft: #5c5039;
+  --line: #8a754b;
+  --accent: #14553d;
+  --on-accent: #fff;
+  --focus: #1750b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table: #14110c;
+    --folder: #332a1b;
+    --sheet: #1f1b13;
+    --ink: #f0e8d6;
+    --soft: #c3b699;
+    --line: #8d7a54;
+    --accent: #86d6ae;
+    --on-accent: #0d1f17;
+    --focus: #94bcff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background: var(--table);
+  color: var(--ink);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+.folder,
+footer {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 0.5rem 2.5rem 0.25rem 1.25rem;
+  background: var(--folder);
+  border-radius: 4px 18px 0 0;
+  font-size: 1.25rem;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.25rem;
+  background: var(--folder);
+}
+
+footer {
+  padding: 0.75rem 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.controls {
+  position: sticky;
+  top: 1rem;
+}
+
+.frame {
+  padding: 1rem;
+  background: var(--sheet);
+  border: 2px dashed var(--line);
+}
+
+.frame.over {
+  border-color: var(--focus);
+}
+
+.frame label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input[type="file"] {
+  width: 100%;
+}
+
+input[type="file"]::file-selector-button,
+button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+fieldset {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+fieldset input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+
+fieldset p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.make {
+  width: 100%;
+  min-height: 52px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+#status {
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+
+#status.bad {
+  font-weight: 700;
+}
+
+#link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.empty {
+  margin: 0;
+  padding: 3rem 1rem;
+  border: 2px dashed var(--line);
+  text-align: center;
+  color: var(--soft);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 3rem 8rem minmax(0, 1fr);
+  grid-template-areas:
+    "number preview name"
+    "number preview buttons";
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--sheet);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.18);
+}
+
+.number {
+  grid-area: number;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  text-align: center;
+}
+
+.preview {
+  grid-area: preview;
+  justify-self: center;
+  max-width: 8rem;
+  max-height: 8rem;
+  border: 1px solid var(--line);
+}
+
+.name {
+  grid-area: name;
+  align-self: end;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  grid-area: buttons;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: settle 0.18s ease-out;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0.4;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 0.75rem 0.5rem;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
+
+  .controls {
+    position: static;
+  }
+
+  .page {
+    grid-template-columns: 2rem 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "number preview name"
+      "buttons buttons buttons";
+    padding: 0.75rem 0.5rem;
+  }
+
+  .number {
+    font-size: 1.5rem;
+  }
+
+  .preview {
+    max-width: 5rem;
+    max-height: 5rem;
+  }
+
+  .name {
+    align-self: center;
+  }
+
+  .buttons button {
+    flex: 1;
+  }
+}

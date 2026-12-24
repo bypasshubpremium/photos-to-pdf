@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Put several photos into one PDF, in the order you choose. The photos stay in the browser.">
+  <title>Photos to PDF: several pictures, one file</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="folder">
+    <h1>Photos to PDF</h1>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+    <main>
+      <div class="controls">
+        <div id="frame" class="frame">
+          <label for="file">Add photos, or drop them on this page</label>
+          <input type="file" id="file" accept="image/*" multiple>
+        </div>
+        <fieldset>
+          <legend>Page</legend>
+          <label><input type="radio" name="mode" value="a4" checked> A4 paper</label>
+          <label><input type="radio" name="mode" value="photo"> Same shape as each photo</label>
+          <p>Wide photos get a sideways page.</p>
+        </fieldset>
+        <button type="button" id="make" class="make" disabled>Save PDF</button>
+        <p id="status" role="status"></p>
+        <a id="link" hidden>Download photos.pdf again</a>
+      </div>
+      <section aria-label="Pages, in order">
+        <p id="empty" class="empty">Your pages will line up here.</p>
+        <ol id="pages"></ol>
+      </section>
+    </main>
+  </div>
+  <footer>The photos are handled on this device and are not sent anywhere.</footer>
+</body>
+</html>
